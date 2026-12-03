@@ -62,3 +62,46 @@ Conceptos trabajados:
 - Comprobación del código de estado de una respuesta.
 
 Ahora el programa obtiene información real de Wikipedia en formato JSON en lugar de simular la búsqueda.
+
+
+### Lección 4 - Organize Dart code with packages and libraries
+
+En esta lección he creado un nuevo paquete llamado command_runner mediante el comando `dart create -t package command_runner` para separar y organizar mejor el código del proyecto.
+
+He creado la clase CommandRunner, que por ahora recibe los argumentos del programa y los muestra por consola.
+
+También he modificado el archivo pubspec.yaml de cli para añadir el nuevo paquete como dependencia local y he simplificado la función main para utilizar la nueva clase.
+
+He comprobado el funcionamiento del programa ejecutando el siguiente comando:
+
+`dart run bin/cli.dart wikipedia Computer_programming`
+
+De momento la búsqueda de Wikipedia deja de estar disponible, ya que se volverá a implementar en las siguientes lecciones.
+
+#### Conceptos trabajados
+
+- Creación de paquetes.
+- Importación y exportación de librerías.
+- Dependencias locales.
+- Organización del código.
+- Uso de pubspec.yaml.
+
+#### Problemas encontrados
+
+**Error en el test generado automáticamente**
+
+Al modificar el código del paquete command_runner, el test daba error porque seguía utilizando la clase Awesome, que había sido sustituida por CommandRunner.
+
+Para solucionarlo he eliminado el archivo command_runner_test.dart, ya que más adelante se crearán nuevos tests adaptados al código del proyecto.
+
+**Error al importar el paquete command_runner**
+
+Al modificar el archivo cli.dart, Dart no reconocía el paquete command_runner ni la clase CommandRunner.
+
+He intentado solucionar el problema ejecutando `dart pub get`, pero el error seguía apareciendo.
+
+Finalmente he añadido la dependencia local directamente desde la terminal mediante el comando:
+
+`dart pub add command_runner --path ../command_runner`
+
+Después he actualizado las dependencias y he vuelto a ejecutar el programa, comprobando que funcionaba correctamente.
