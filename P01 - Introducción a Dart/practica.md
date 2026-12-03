@@ -154,3 +154,33 @@ Por último he modificado cli.dart para registrar el comando help y he comprobad
 - Polimorfismo.
 - FutureOr.
 - Operador de cascada.
+
+
+### Lección 7 - Handle errors gracefully
+
+En esta lección he trabajado con la gestión de errores y excepciones en Dart.
+
+He creado el archivo exceptions.dart con una excepción personalizada llamada ArgumentException que hereda de FormatException.
+
+También he modificado CommandRunner para utilizar bloques try y catch y controlar las excepciones que se producen al ejecutar los comandos.
+
+He ampliado el método parse para comprobar los argumentos introducidos por el usuario y detectar comandos inexistentes, opciones incorrectas o argumentos que faltan.
+
+Por último he modificado cli.dart para mostrar los mensajes de las excepciones por consola.
+
+#### Conceptos trabajados
+
+- Diferencias entre Error y Exception.
+- Excepciones personalizadas.
+- Bloques try y catch.
+- Uso de throw y rethrow.
+- Validación de argumentos.
+- Funciones callback.
+
+#### Comprobaciones
+
+He probado a introducir comandos inexistentes, opciones incorrectas y opciones sin valor.
+
+El programa muestra el mensaje de la excepción correspondiente sin mostrar toda la traza del error.
+
+También he comprobado que el comando help sigue funcionando correctamente.
