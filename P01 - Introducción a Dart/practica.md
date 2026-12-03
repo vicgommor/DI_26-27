@@ -273,3 +273,25 @@ También he añadido excepciones para controlar los casos en los que los datos r
 #### Comprobaciones
 
 He utilizado dart format para formatear el código y dart analyze para comprobar que los modelos no tienen errores.
+
+
+### Lección 11 - Test your app and code
+
+En esta lección he añadido la dependencia test para realizar pruebas unitarias.
+
+He creado una carpeta test_data con tres archivos JSON de ejemplo para simular las respuestas de Wikipedia.
+
+También he creado el archivo model_test.dart con tres pruebas para comprobar la deserialización de los modelos Summary, Article y SearchResults.
+
+#### Conceptos trabajados
+
+- Tests unitarios.
+- Dependencias de desarrollo.
+- Funciones group, test y expect.
+- Lectura de archivos JSON.
+- Matchers.
+
+#### Comprobaciones
+
+He ejecutado los tres tests mediante dart test y he comprobado que los modelos convierten correctamente los datos JSON en objetos de Dart.
+

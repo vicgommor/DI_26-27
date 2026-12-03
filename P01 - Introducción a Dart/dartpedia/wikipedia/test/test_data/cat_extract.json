@@ -1,0 +1,10 @@
+{
+  "query": {
+    "pages": {
+      "1": {
+        "title": "Cat",
+        "extract": "The cat is a domestic animal."
+      }
+    }
+  }
+}
