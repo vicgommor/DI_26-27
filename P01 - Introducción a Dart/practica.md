@@ -17,3 +17,29 @@ Después he ejecutado el proyecto con `dart run` para comprobar que funcionaba c
 He modificado la función main del archivo bin/cli.dart para mostrar por consola el mensaje "Hello, Dart!".
 
 En esta lección he repasado como crear y ejecutar un proyecto de Dart y el funcionamiento básico de la función main.
+
+
+### Lección 2 - Add interactivity to your app
+
+En esta lección he añadido los comandos help, version y search al programa mediante estructuras if y else.
+
+He creado dos funciones para separar el código, una para mostrar los comandos disponibles y otra para realizar la búsqueda de artículos.
+
+También he utilizado la librería dart:io para poder introducir datos desde la terminal cuando no se proporciona un título como argumento.
+
+Conceptos trabajados:
+
+- Variables const y final.
+- Condicionales if y else.
+- Listas y argumentos.
+- Creación de funciones.
+- Control de valores nulos.
+- Lectura de datos por consola.
+
+Por ahora la búsqueda de artículos es simulada.
+
+#### Problemas encontrados
+
+Al ejecutar el programa con argumentos, Dart interpretaba los comandos como nombres de paquetes o archivos.
+
+Lo he solucionado indicando la ruta del archivo principal, utilizando `dart run bin/cli.dart` seguido del comando correspondiente.
