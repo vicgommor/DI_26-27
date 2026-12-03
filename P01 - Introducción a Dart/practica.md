@@ -43,3 +43,22 @@ Por ahora la búsqueda de artículos es simulada.
 Al ejecutar el programa con argumentos, Dart interpretaba los comandos como nombres de paquetes o archivos.
 
 Lo he solucionado indicando la ruta del archivo principal, utilizando `dart run bin/cli.dart` seguido del comando correspondiente.
+
+
+### Lección 3 - Write asynchronous code
+
+En esta lección he añadido la dependencia http al proyecto para poder realizar peticiones a la API de Wikipedia.
+
+He creado una función asíncrona llamada getWikipediaArticle que recibe el título de un artículo, realiza una petición HTTP y devuelve el contenido de la respuesta.
+
+También he sustituido el comando search por wikipedia y he añadido una comprobación para evitar búsquedas sin título.
+
+Conceptos trabajados:
+
+- Instalación de dependencias.
+- Programación asíncrona.
+- Future, async y await.
+- Peticiones HTTP.
+- Comprobación del código de estado de una respuesta.
+
+Ahora el programa obtiene información real de Wikipedia en formato JSON en lugar de simular la búsqueda.
