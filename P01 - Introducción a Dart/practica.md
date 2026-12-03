@@ -329,3 +329,42 @@ He eliminado el test generado automáticamente porque utilizaba el contenido ori
 
 He vuelto a ejecutar los tres tests de la lección anterior para comprobar que los cambios no afectan al funcionamiento de los modelos.
 
+
+### Lección 13 - Add logging for debugging and monitoring
+
+En esta última lección he integrado los tres paquetes del proyecto para completar la aplicación.
+
+He añadido las dependencias wikipedia y logging al paquete cli.
+
+He creado el archivo logger.dart para configurar un logger que registra los errores del programa en archivos de texto dentro de la carpeta logs.
+
+También he creado dos nuevos comandos:
+
+- SearchCommand: permite buscar artículos de Wikipedia y mostrar el resumen del primer resultado mediante la opción im-feeling-lucky.
+- GetArticleCommand: permite obtener el contenido de un artículo concreto.
+
+He exportado los comandos y el logger desde la librería cli y he modificado el archivo principal para registrar todos los comandos mediante CommandRunner.
+
+#### Conceptos trabajados
+
+- Logging.
+- Niveles de registro.
+- Escritura de archivos.
+- Inyección de dependencias.
+- Gestión de excepciones.
+- Integración de paquetes.
+- Reutilización de código.
+
+#### Comprobaciones
+
+He comprobado el funcionamiento de los comandos help, search y article.
+
+También he probado a ejecutar el comando search sin argumentos para provocar una excepción y comprobar que el error queda registrado en el archivo de logs.
+
+## 3. Conclusión
+
+Durante esta práctica he completado las 13 lecciones del tutorial de Dart desarrollando una aplicación de consola que permite buscar y consultar artículos de Wikipedia.
+
+He repasado los conceptos básicos del lenguaje y he trabajado con clases, herencia, programación asíncrona, excepciones, JSON, peticiones HTTP, tests y logging.
+
+También he utilizado Git y GitHub durante todo el desarrollo, realizando commits progresivos para guardar los cambios de cada lección.
