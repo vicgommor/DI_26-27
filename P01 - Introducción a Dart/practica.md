@@ -128,3 +128,29 @@ He exportado el nuevo archivo desde command_runner.dart y he modificado cli.dart
 - Enums.
 - Maps.
 - Records.
+
+
+### Lección 6 - Structure apps with inheritance
+
+En esta lección he trabajado con la herencia y las clases abstractas.
+
+He creado una clase abstracta llamada CliElement que contiene las propiedades comunes de las opciones y los comandos.
+
+He modificado la clase Option para que herede de CliElement y he creado otra clase abstracta llamada Command.
+
+También he ampliado la clase CommandRunner para poder registrar y ejecutar comandos.
+
+He creado el archivo help_command.dart con una clase que hereda de Command y permite mostrar la información de ayuda del programa.
+
+Por último he modificado cli.dart para registrar el comando help y he comprobado su funcionamiento desde la terminal.
+
+#### Conceptos trabajados
+
+- Herencia.
+- Clases abstractas.
+- Sobrescritura de métodos con override.
+- Encapsulación.
+- Atributos privados.
+- Polimorfismo.
+- FutureOr.
+- Operador de cascada.

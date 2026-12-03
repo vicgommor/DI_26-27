@@ -1,7 +1,20 @@
 
+import 'dart:async';
+import 'dart:collection';
+import 'command_runner_base.dart';
+
 enum OptionType { flag, option }
 
-class Option {
+// Clase base para los elementos de la CLI
+abstract class CliElement {
+  String get name;
+  String? get help;
+  Object? get defaultValue;
+  String? get valueHelp;
+  String get usage;
+}
+
+class Option extends CliElement {
   Option(
     this.name, {
     required this.type,
@@ -11,14 +24,23 @@ class Option {
     this.valueHelp,
   });
 
+  @override
   final String name;
+
   final OptionType type;
+
+  @override
   final String? help;
+
   final String? abbr;
+
+  @override
   final Object? defaultValue;
+
+  @override
   final String? valueHelp;
 
-  // Devuelve el texto de ayuda de la opcion
+  @override
   String get usage {
     if (abbr != null) {
       return '-$abbr,--$name: $help';
@@ -28,12 +50,82 @@ class Option {
   }
 }
 
+// Clase base para los comandos
+abstract class Command extends CliElement {
+  @override
+  String get name;
+
+  String get description;
+
+  bool get requiresArgument => false;
+
+  late CommandRunner runner;
+
+  @override
+  String? help;
+
+  @override
+  String? defaultValue;
+
+  @override
+  String? valueHelp;
+
+  // Lista privada de opciones
+  final List<Option> _options = [];
+
+  UnmodifiableSetView<Option> get options =>
+      UnmodifiableSetView(_options.toSet());
+
+  void addFlag(
+    String name, {
+    String? help,
+    String? abbr,
+    String? valueHelp,
+  }) {
+    _options.add(
+      Option(
+        name,
+        help: help,
+        abbr: abbr,
+        defaultValue: false,
+        valueHelp: valueHelp,
+        type: OptionType.flag,
+      ),
+    );
+  }
+
+  void addOption(
+    String name, {
+    String? help,
+    String? abbr,
+    String? defaultValue,
+    String? valueHelp,
+  }) {
+    _options.add(
+      Option(
+        name,
+        help: help,
+        abbr: abbr,
+        defaultValue: defaultValue,
+        valueHelp: valueHelp,
+        type: OptionType.option,
+      ),
+    );
+  }
+
+  FutureOr<Object?> run(ArgResults args);
+
+  @override
+  String get usage {
+    return '$name:  $description';
+  }
+}
+
 class ArgResults {
-  String? command;
+  Command? command;
   String? commandArg;
   Map<Option, Object?> options = {};
 
-  // Comprueba si una flag esta activa
   bool flag(String name) {
     for (var option in options.keys.where(
       (option) => option.type == OptionType.flag,
@@ -45,12 +137,10 @@ class ArgResults {
     return false;
   }
 
-  // Comprueba si existe una opcion
   bool hasOption(String name) {
     return options.keys.any((option) => option.name == name);
   }
 
-  // Devuelve la opcion y su valor
   ({Option option, Object? input}) getOption(String name) {
     var mapEntry = options.entries.firstWhere(
       (entry) => entry.key.name == name || entry.key.abbr == name,
