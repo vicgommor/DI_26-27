@@ -1,0 +1,34 @@
+class Article {
+  Article({required this.title, required this.extract});
+
+  final String title;
+  final String extract;
+
+  // Convierte los resultados JSON en una lista de articulos
+  static List<Article> listFromJson(Map<String, Object?> json) {
+    final articles = <Article>[];
+
+    if (json case {'query': {'pages': final Map<String, Object?> pages}}) {
+      for (final entry in pages.entries) {
+        if (entry.value case {
+          'title': final String title,
+          'extract': final String extract,
+        }) {
+          articles.add(Article(title: title, extract: extract));
+        }
+      }
+
+      return articles;
+    }
+
+    throw FormatException('Could not deserialize Article, json=$json');
+  }
+
+  // Convierte el articulo en un mapa JSON
+  Map<String, Object?> toJson() => {'title': title, 'extract': extract};
+
+  @override
+  String toString() {
+    return 'Article{title: $title, extract: $extract}';
+  }
+}

@@ -238,3 +238,38 @@ Por último he actualizado cli.dart para utilizar la función write creada en la
 He comprobado el funcionamiento del comando help, la opción verbose y la ayuda de un comando concreto.
 
 También he probado a solicitar información de un comando inexistente para comprobar la gestión de excepciones.
+
+
+### Lección 10 - Work with JSON data
+
+En esta lección he creado un nuevo paquete llamado wikipedia para gestionar los datos que recibiremos de la API de Wikipedia.
+
+He configurado un workspace mediante un archivo pubspec.yaml en la carpeta dartpedia para gestionar los tres paquetes del proyecto de forma conjunta.
+
+También he añadido resolution: workspace al pubspec.yaml de cada paquete.
+
+Dentro del paquete wikipedia he creado la carpeta model con los siguientes archivos:
+
+- summary.dart: almacena el resumen y la información de un artículo.
+- title_set.dart: almacena los diferentes formatos del título.
+- article.dart: representa un artículo de Wikipedia.
+- search_results.dart: almacena los resultados de una búsqueda.
+
+He utilizado constructores factory y pattern matching para convertir los datos JSON en objetos de Dart.
+
+También he añadido excepciones para controlar los casos en los que los datos recibidos no tienen el formato esperado.
+
+#### Conceptos trabajados
+
+- Formato JSON.
+- Serialización y deserialización.
+- Constructores factory.
+- Pattern matching.
+- Maps y listas.
+- Modelos de datos.
+- Workspaces.
+- FormatException.
+
+#### Comprobaciones
+
+He utilizado dart format para formatear el código y dart analyze para comprobar que los modelos no tienen errores.
