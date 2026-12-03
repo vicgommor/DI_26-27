@@ -295,3 +295,37 @@ También he creado el archivo model_test.dart con tres pruebas para comprobar la
 
 He ejecutado los tres tests mediante dart test y he comprobado que los modelos convierten correctamente los datos JSON en objetos de Dart.
 
+
+### Lección 12 - Fetch data from the internet
+
+En esta lección he añadido la dependencia http al paquete wikipedia.
+
+He creado una carpeta api para separar las peticiones HTTP de los modelos de datos.
+
+Dentro de esta carpeta he creado tres archivos:
+
+- summary.dart: obtiene el resumen de un artículo concreto o aleatorio.
+- search.dart: permite buscar artículos mediante un término.
+- get_article.dart: obtiene el contenido de un artículo.
+
+He utilizado Uri.https para construir las URLs y añadir los parámetros necesarios para realizar las peticiones.
+
+También he utilizado HttpException para controlar las respuestas incorrectas de la API.
+
+Por último he exportado las funciones y los modelos desde wikipedia.dart para poder utilizarlos desde otros paquetes.
+
+#### Conceptos trabajados
+
+- Peticiones HTTP.
+- Parámetros de consulta.
+- Construcción de URLs.
+- Programación asíncrona.
+- HttpException.
+- Deserialización de respuestas JSON.
+
+#### Comprobaciones
+
+He eliminado el test generado automáticamente porque utilizaba el contenido original de la librería.
+
+He vuelto a ejecutar los tres tests de la lección anterior para comprobar que los cambios no afectan al funcionamiento de los modelos.
+
