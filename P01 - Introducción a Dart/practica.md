@@ -184,3 +184,29 @@ He probado a introducir comandos inexistentes, opciones incorrectas y opciones s
 El programa muestra el mensaje de la excepción correspondiente sin mostrar toda la traza del error.
 
 También he comprobado que el comando help sigue funcionando correctamente.
+
+### Lección 8 - Extend your app with enums and extensions
+
+En esta lección he creado el archivo console.dart para añadir colores y mejorar la presentación de los mensajes por consola.
+
+He creado un enum llamado ConsoleColor que almacena diferentes colores en formato RGB y contiene métodos para cambiar el color del texto y del fondo.
+
+También he creado una extensión llamada TextRenderUtils para añadir nuevas funcionalidades a la clase String sin tener que modificarla.
+
+Después he exportado el nuevo archivo desde command_runner.dart.
+
+Por último he modificado el archivo de ejemplo del paquete creando un comando llamado PrettyEcho, que muestra las palabras introducidas por el usuario utilizando diferentes colores.
+
+#### Conceptos trabajados
+
+- Enums avanzados.
+- Constructores y métodos dentro de enums.
+- Extensiones de clases.
+- Colores RGB.
+- Códigos ANSI.
+- Estructura switch.
+- Formato de texto.
+
+#### Comprobaciones
+
+He ejecutado el comando echo desde el archivo de ejemplo y he comprobado que las palabras aparecen en diferentes colores.
