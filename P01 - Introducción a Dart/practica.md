@@ -210,3 +210,31 @@ Por último he modificado el archivo de ejemplo del paquete creando un comando l
 #### Comprobaciones
 
 He ejecutado el comando echo desde el archivo de ejemplo y he comprobado que las palabras aparecen en diferentes colores.
+
+
+### Lección 9 - Polish your CLI app
+
+En esta lección he mejorado la presentación y el funcionamiento del comando help.
+
+He modificado la clase HelpCommand utilizando StringBuffer para construir los mensajes de ayuda de forma más eficiente.
+
+También he añadido la funcionalidad de las opciones verbose y command para mostrar información más detallada sobre los comandos disponibles.
+
+He modificado CommandRunner para añadir un nuevo callback llamado onOutput, que permite personalizar la salida del programa.
+
+Por último he actualizado cli.dart para utilizar la función write creada en la lección anterior.
+
+#### Conceptos trabajados
+
+- StringBuffer.
+- Construcción de cadenas de texto.
+- Funciones callback.
+- Personalización de la salida por consola.
+- Reutilización de código.
+- Programación asíncrona.
+
+#### Comprobaciones
+
+He comprobado el funcionamiento del comando help, la opción verbose y la ayuda de un comando concreto.
+
+También he probado a solicitar información de un comando inexistente para comprobar la gestión de excepciones.

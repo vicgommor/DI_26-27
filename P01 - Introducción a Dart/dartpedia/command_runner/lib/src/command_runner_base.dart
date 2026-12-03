@@ -6,7 +6,7 @@ import 'arguments.dart';
 import 'exceptions.dart';
 
 class CommandRunner {
-  CommandRunner({this.onError});
+  CommandRunner({this.onError, this.onOutput});
 
   final Map<String, Command> _commands = <String, Command>{};
 
@@ -14,19 +14,28 @@ class CommandRunner {
       UnmodifiableSetView<Command>(<Command>{..._commands.values});
 
   FutureOr<void> Function(Object)? onError;
+  FutureOr<void> Function(String)? onOutput;
 
   // Ejecutamos el comando y controlamos las excepciones
+
   Future<void> run(List<String> input) async {
     try {
       final ArgResults results = parse(input);
 
       if (results.command != null) {
         Object? output = await results.command!.run(results);
-        print(output.toString());
+
+        if (output != null) {
+          if (onOutput != null) {
+            await onOutput!(output.toString());
+          } else {
+            print(output.toString());
+          }
+        }
       }
     } on Exception catch (exception) {
       if (onError != null) {
-        onError!(exception);
+        await onError!(exception);
       } else {
         rethrow;
       }
@@ -115,8 +124,7 @@ class CommandRunner {
           i++;
         }
       } else {
-        if (results.commandArg != null &&
-            results.commandArg!.isNotEmpty) {
+        if (results.commandArg != null && results.commandArg!.isNotEmpty) {
           throw ArgumentException(
             'Commands can only have up to one argument.',
             results.command!.name,
