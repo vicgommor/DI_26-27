@@ -105,3 +105,26 @@ Finalmente he añadido la dependencia local directamente desde la terminal media
 `dart pub add command_runner --path ../command_runner`
 
 Después he actualizado las dependencias y he vuelto a ejecutar el programa, comprobando que funcionaba correctamente.
+
+
+### Lección 5 - Define classes and objects
+
+En esta lección he creado el archivo arguments.dart dentro del paquete command_runner.
+
+He definido un enum llamado OptionType para diferenciar entre flags y opciones que reciben valores.
+
+También he creado la clase Option con su constructor, atributos y un getter para mostrar el texto de ayuda de cada opción.
+
+Después he creado la clase ArgResults para almacenar los argumentos y opciones introducidos por el usuario.
+
+He exportado el nuevo archivo desde command_runner.dart y he modificado cli.dart para comprobar el funcionamiento de la clase Option.
+
+#### Conceptos trabajados
+
+- Clases y objetos.
+- Constructores.
+- Parámetros obligatorios y opcionales.
+- Getters.
+- Enums.
+- Maps.
+- Records.
