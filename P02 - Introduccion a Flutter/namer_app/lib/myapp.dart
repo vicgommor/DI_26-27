@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:namer_app/appState.dart';
 import 'package:provider/provider.dart';
 import 'package:namer_app/tema.dart';
 
+import 'app_state.dart';
 import 'my_home_page.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
 
-  ChangeNotifier funcionContexto (BuildContext context) => Appstate();
+  ChangeNotifier funcionContexto (BuildContext context) => AppState();
   final Color colorbase = Colors.cyanAccent;
 
   @override

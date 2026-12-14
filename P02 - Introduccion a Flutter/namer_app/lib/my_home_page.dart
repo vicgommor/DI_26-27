@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:namer_app/appState.dart';
+import 'package:namer_app/app_state.dart';
 import 'package:provider/provider.dart';
 
 class MyHomePage extends StatelessWidget {
@@ -7,7 +7,7 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var appState = context.watch<Appstate>();
+    var appState = context.watch<AppState>();
 
     return Scaffold(
       body: Column(
@@ -16,5 +16,3 @@ class MyHomePage extends StatelessWidget {
     );
   }
 }
-
-
