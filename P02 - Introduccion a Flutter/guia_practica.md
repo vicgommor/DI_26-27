@@ -66,3 +66,13 @@ Mediante la variable `selectedIndex` y el método `setState()` se controla la p�
 También he utilizado `LayoutBuilder` para adaptar el menú de navegación al ancho de la ventana.
 
 Por el momento, la página de favoritos muestra un `Placeholder`.
+
+## 8. Agregar nueva página
+
+En este apartado he creado un nuevo archivo llamado `favorites_page.dart` que contiene el widget `FavoritesPage`.
+
+Esta página permite consultar las combinaciones de palabras guardadas como favoritas mediante un `ListView` y un `ListTile` para cada elemento.
+
+Si no hay ningún favorito guardado, se muestra un mensaje indicando que la lista está vacía.
+
+Por último, he sustituido el `Placeholder` de `MyHomePage` por `FavoritesPage` para acceder a esta pantalla desde el menú de navegación.
