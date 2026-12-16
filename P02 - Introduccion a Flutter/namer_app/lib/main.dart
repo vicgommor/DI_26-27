@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:namer_app/myapp.dart';
-
+import 'my_app.dart';
 
 void main() => runApp(MyApp());
