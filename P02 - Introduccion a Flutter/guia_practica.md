@@ -35,3 +35,13 @@ Para ello, he creado el método `getNext()` en la clase `MyAppState`, que genera
 
 Finalmente, he asociado este método al evento `onPressed` del botón para que se ejecute cada vez que el usuario pulse Next.
 
+## 5. Mejora del diseño de la aplicación
+
+En este apartado he mejorado la apariencia de la aplicación siguiendo el código proporcionado en el codelab.
+
+He extraído la visualización de las palabras a un widget independiente llamado `BigCard`, utilizando `Card` y `Padding` para mejorar su presentación.
+
+También he utilizado `Theme.of(context)` para adaptar los colores y el estilo del texto al tema de la aplicación.
+
+Por último, he centrado los elementos de la pantalla y añadido separación entre ellos para conseguir un diseño más organizado.
+
