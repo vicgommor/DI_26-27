@@ -27,3 +27,11 @@ flutter pub get
 
 Una vez configurado el proyecto, he comprobado que la aplicación se ejecuta correctamente.
 
+## 4. Implementación del botón Next
+
+En este apartado he añadido un botón mediante `ElevatedButton` que permite generar nuevas combinaciones de palabras aleatorias.
+
+Para ello, he creado el método `getNext()` en la clase `MyAppState`, que genera una nueva combinación mediante `WordPair.random()` y actualiza la interfaz utilizando `notifyListeners()`.
+
+Finalmente, he asociado este método al evento `onPressed` del botón para que se ejecute cada vez que el usuario pulse Next.
+
