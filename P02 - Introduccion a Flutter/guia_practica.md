@@ -54,3 +54,15 @@ Para ello, se ha incorporado una lista llamada `favorites` y el método `toggleF
 También he añadido un botón Like con un icono de corazón que cambia dependiendo de si la combinación está guardada como favorita o no.
 
 Finalmente, he utilizado un widget `Row` para colocar los botones Like y Next uno al lado del otro.
+
+## 7. Agrega un riel de navegación
+
+En este apartado he añadido un menú lateral mediante el widget `NavigationRail` para navegar entre las páginas Home y Favorites.
+
+He trasladado el contenido del generador de palabras a un nuevo archivo llamado `generator_page.dart` y convertido `MyHomePage` en un `StatefulWidget`.
+
+Mediante la variable `selectedIndex` y el método `setState()` se controla la página seleccionada.
+
+También he utilizado `LayoutBuilder` para adaptar el menú de navegación al ancho de la ventana.
+
+Por el momento, la página de favoritos muestra un `Placeholder`.
