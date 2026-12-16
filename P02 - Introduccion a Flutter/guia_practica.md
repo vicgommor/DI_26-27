@@ -76,3 +76,15 @@ Esta página permite consultar las combinaciones de palabras guardadas como favo
 Si no hay ningún favorito guardado, se muestra un mensaje indicando que la lista está vacía.
 
 Por último, he sustituido el `Placeholder` de `MyHomePage` por `FavoritesPage` para acceder a esta pantalla desde el menú de navegación.
+
+## 9. Conclusión
+
+Tras completar los pasos del codelab, he obtenido una aplicación Flutter que permite generar combinaciones aleatorias de palabras, guardarlas como favoritas y consultarlas desde una pantalla independiente.
+
+Durante la práctica he trabajado con diferentes widgets de Flutter, la gestión del estado mediante `Provider` y `ChangeNotifier`, la navegación y la adaptación de la interfaz al tamaño de la pantalla.
+
+He realizado la práctica siguiendo el código del codelab oficial desde Visual Studio Code, organizando las clases en archivos independientes y sin utilizar Google Antigravity.
+
+Finalmente, he comprobado el funcionamiento de todas las funcionalidades de la aplicación.
+
+
