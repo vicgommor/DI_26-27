@@ -45,3 +45,12 @@ También he utilizado `Theme.of(context)` para adaptar los colores y el estilo d
 
 Por último, he centrado los elementos de la pantalla y añadido separación entre ellos para conseguir un diseño más organizado.
 
+## 6. Implementación de favoritos
+
+En este apartado he añadido la funcionalidad de guardar combinaciones de palabras como favoritas.
+
+Para ello, se ha incorporado una lista llamada `favorites` y el método `toggleFavorite()` en la clase `MyAppState`, que permite añadir o eliminar la combinación actual de la lista de favoritos.
+
+También he añadido un botón Like con un icono de corazón que cambia dependiendo de si la combinación está guardada como favorita o no.
+
+Finalmente, he utilizado un widget `Row` para colocar los botones Like y Next uno al lado del otro.
