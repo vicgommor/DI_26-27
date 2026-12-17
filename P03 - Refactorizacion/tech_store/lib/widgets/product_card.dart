@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../models/product.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
