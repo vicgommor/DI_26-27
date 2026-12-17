@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 
 import '../models/product.dart';
 
-const List<Product> sampleProducts = [
+final List<Product> sampleProducts = [
   Product(
     id: 1,
     name: 'Auriculares Studio',
     description: 'Sonido envolvente y conexión inalámbrica.',
     category: 'Audio',
-    price: 89.99,
+    priceCents: 8999,
     icon: Icons.headphones_rounded,
     color: Color(0xFFE8E5FF),
   ),
@@ -18,7 +18,7 @@ const List<Product> sampleProducts = [
     name: 'Smartwatch Active',
     description: 'Controla tu actividad y tus notificaciones.',
     category: 'Wearables',
-    price: 129.90,
+    priceCents: 12990,
     icon: Icons.watch_rounded,
     color: Color(0xFFE1F2EF),
   ),
@@ -27,7 +27,7 @@ const List<Product> sampleProducts = [
     name: 'Altavoz Mini',
     description: 'Un sonido potente en un formato compacto.',
     category: 'Audio',
-    price: 49.90,
+    priceCents: 4990,
     icon: Icons.speaker_rounded,
     color: Color(0xFFFFEBD9),
   ),
@@ -36,7 +36,7 @@ const List<Product> sampleProducts = [
     name: 'Teclado Mecánico',
     description: 'Precisión y comodidad para cada jornada.',
     category: 'Accesorios',
-    price: 74.50,
+    priceCents: 7450,
     icon: Icons.keyboard_rounded,
     color: Color(0xFFFCE4EC),
   ),
