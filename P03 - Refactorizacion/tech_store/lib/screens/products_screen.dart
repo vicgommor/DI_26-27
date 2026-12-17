@@ -1,68 +1,65 @@
-
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
+import '../theme/app_dimensions.dart';
 import '../theme/app_text_styles.dart';
-import '../widgets/primary_button.dart';
 import '../widgets/product_card.dart';
 import '../widgets/section_title.dart';
 
 class ProductsScreen extends StatelessWidget {
   final List<Product> products;
   final Set<int> favoriteIds;
-  final ValueChanged<int> onToggleFavorite;
-  final VoidCallback onOpenFavorites;
+  final ValueChanged<int> onFavoriteToggle;
+  final VoidCallback onNavigateToFavorites;
 
   const ProductsScreen({
     super.key,
     required this.products,
     required this.favoriteIds,
-    required this.onToggleFavorite,
-    required this.onOpenFavorites,
+    required this.onFavoriteToggle,
+    required this.onNavigateToFavorites,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-      children: [
-        const Text(
-          'Todos los productos',
-          style: AppTextStyles.pageTitle,
-        ),
-        const SizedBox(height: 6),
-        const Text(
-          'Encuentra el producto que mejor se adapta a ti.',
-          style: AppTextStyles.smallBody,
-        ),
-        const SizedBox(height: 16),
-
-        PrimaryButton(
-          label: 'Ver mis favoritos',
-          icon: Icons.favorite_border_rounded,
-          onPressed: onOpenFavorites,
-        ),
-
-        const SizedBox(height: 22),
-
-        SectionTitle(
-          title: 'Catálogo completo',
-          trailing: Text(
-            '${products.length} productos',
-            style: AppTextStyles.counter,
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppDimensions.screenHorizontalPadding,
+        AppDimensions.screenTopPadding,
+        AppDimensions.screenHorizontalPadding,
+        AppDimensions.screenBottomPadding,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Nuestro catálogo',
+            style: AppTextStyles.screenTitle,
           ),
-        ),
-
-        const SizedBox(height: 10),
-
-        ...products.map((product) {
-          return ProductCard(
-            product: product,
-            isFavorite: favoriteIds.contains(product.id),
-            onFavoritePressed: () => onToggleFavorite(product.id),
-          );
-        }),
-      ],
+          const SizedBox(height: AppDimensions.spacingSmall),
+          Text(
+            'Explora todos nuestros productos.',
+            style: AppTextStyles.screenSubtitle,
+          ),
+          const SizedBox(height: AppDimensions.spacingExtraLarge),
+          OutlinedButton.icon(
+            onPressed: onNavigateToFavorites,
+            icon: const Icon(Icons.favorite_border_rounded),
+            label: const Text('Ver favoritos'),
+          ),
+          const SizedBox(height: AppDimensions.spacingSection),
+          SectionTitle(
+            title: 'Todos los productos (${products.length})',
+          ),
+          ...products.map(
+            (product) => ProductCard(
+              product: product,
+              isFavorite: favoriteIds.contains(product.id),
+              onFavoriteToggle: () => onFavoriteToggle(product.id),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
